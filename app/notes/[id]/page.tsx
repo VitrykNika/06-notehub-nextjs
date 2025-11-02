@@ -4,8 +4,11 @@ import NoteDetailsClient from "./NoteDetails.client";
 
 export default async function NoteDetailsPage({
   params,
-}: { params: { id: string } }) {
-  const id = params.id;
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
